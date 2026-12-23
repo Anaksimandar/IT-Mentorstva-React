@@ -13,6 +13,26 @@ const WeatherForm = ({ onSubmit }) => {
     setTemperature("");
   };
 
+  const handleChangeName = (e) => {
+    const { name, value } = e.target;
+    if (name === "city") {
+      if (value.trim() === "") {
+        return;
+      }
+      setCity(value);
+    } else if (name === "country") {
+      if (value.trim() === "") {
+        return;
+      }
+      setCountry(value);
+    } else if (name === "temperature") {
+      if (value.trim() === "") {
+        return;
+      }
+      setTemperature(value);
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit} className="w-50 mx-auto mt-3 border rounded p-4">
       <div className="mb-3">
